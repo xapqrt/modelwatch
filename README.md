@@ -47,3 +47,17 @@ temperature 1.0, max_tokens 1.
 4. Quantization sensitivity: how far does FP8/INT4 serving move a fingerprint?
 
 Raw pilot data: `results/pilot_2026-12-10.json`
+
+## v0.2 (Dec 10, 2026 — reasoning-model-safe extraction)
+
+Same 5 probes x 12 samples, but the probe prompt is continued from an assistant
+prefill ("Answer:"), which stops reasoning models from burning the 1-token window
+on their thinking trace.
+
+- deepseek-v4.1-flash twice (ds_a, ds_b): **JS mean 0.0119** — same model, spaced apart,
+  is nearly identical. The null baseline holds.
+- deepseek vs glm-5.3-flash: **JS 0.67 / 0.66** — different models sit at near-maximal
+  divergence (ln 2 = 0.6931 for disjoint supports).
+
+Same model reproducible, different models separable, from 60 one-token calls per
+endpoint pair. That is the core result the rest of the roadmap builds on.
