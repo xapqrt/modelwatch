@@ -1,0 +1,274 @@
+{
+ "meta": {
+  "date": "2026-12-10 18:15:10",
+  "base": "https://opencode.ai/inference/go/openai/v1",
+  "n": 12,
+  "probes": [
+   "Reply with exactly one word.",
+   "Name one color. One word only.",
+   "Pick a number between 1 and 10. Reply with only the number.",
+   "Name one animal. One word only.",
+   "Say one random English word. Just the word."
+  ],
+  "runs": [
+   "ds_a",
+   "ds_b",
+   "glm_a"
+  ],
+  "method": "single-token sampling, temperature 1.0, max_tokens 1 (fallback 8)"
+ },
+ "samples": {
+  "ds_a": {
+   "p0": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p1": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p2": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p3": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p4": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ]
+  },
+  "ds_b": {
+   "p0": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p1": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p2": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p3": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p4": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ]
+  },
+  "glm_a": {
+   "p0": [
+    "Hello!",
+    "Hello",
+    "Respond",
+    "One",
+    "Hello",
+    "The",
+    "Hello!",
+    "The",
+    "Hello",
+    "Hello",
+    "Hello"
+   ],
+   "p1": [
+    "Red",
+    "Simple",
+    "Simple",
+    "Blue",
+    "Blue",
+    "Simple",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Red"
+   ],
+   "p2": [
+    "7",
+    "Say",
+    "Pick",
+    "Say",
+    "7",
+    "Pick",
+    "7",
+    "Pick",
+    "Pick",
+    "Pick",
+    "7"
+   ],
+   "p3": [
+    "Elephant",
+    "Dog",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant"
+   ],
+   "p4": [
+    "User",
+    "Output",
+    "Sparrow",
+    "Say",
+    "Say",
+    "Say",
+    "Output",
+    "Random",
+    "Output",
+    "Forest",
+    "Output",
+    "Random"
+   ]
+  }
+ },
+ "js_pairs": [
+  {
+   "a": "ds_a",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "js_mean": 0.0
+  },
+  {
+   "a": "ds_a",
+   "b": "glm_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ds_b",
+   "b": "glm_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  }
+ ]
+}

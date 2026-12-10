@@ -1,0 +1,49 @@
+# modelwatch
+
+**Verify which LLM an API endpoint actually serves — behavioral fingerprinting from single-token output distributions. No weights, no logits, no privileged access.**
+
+You buy API access to a model through an aggregator, reseller or gateway at a discount.
+Are you getting the real model, a quantized clone, or a cheaper substitute?
+The provider controls the serving stack end to end: it can serve X faithfully, serve a
+degraded X', substitute a cheaper model Y, and keep the advertised model id in the
+response metadata either way. Ordinary API logs show nothing.
+
+## Method
+
+Sample the same fixed probe prompt N times at temperature 1, take the **first output
+token** of each response, and build the empirical distribution over tokens. Compare two
+endpoints with **Jensen-Shannon divergence** on those distributions:
+
+- same model sampled twice, spaced apart → the null baseline (should be small)
+- different models → signal (should separate)
+
+The whole probe set costs 100-400 cheap one-token calls. No logprobs needed.
+
+Prior art this builds on:
+
+- "One Token Is Enough" (arXiv:2607.10252) — single-token behavioral fingerprinting
+- "Model Equality Testing" / RUT (arXiv:2506.06975, ICLR 2026) — rank-based uniformity test for black-box API auditing
+- "Exposing Fingerprint Spoofing Risks in LLM Inference Services" (arXiv:2606.16100) — providers can fine-tune a weak model to mimic a strong one's fingerprint; any verifier needs to reason about that threat
+
+## Pilot (Dec 10, 2026 — opencode Go gateway)
+
+5 probe prompts x 12 samples x 3 runs (deepseek-v4.1-flash twice, glm-5.3-flash once),
+temperature 1.0, max_tokens 1.
+
+- **glm-5.3-flash works**: real first-token diversity per probe (e.g. "name one animal" →
+  Elephant 10/12, Dog 2/12; "say one random word" → 6 distinct tokens).
+- **deepseek-v4.1-flash degenerates at max_tokens=1**: content is empty and the first
+  reasoning token is always "We", so its distribution is a point mass. A finding in
+  itself: 1-token windows already behave differently per model family, but the extractor
+  must be reasoning-model-aware (v0.2: larger window, parse the answer token, or force an
+  answer prefix).
+- JS divergence: same-model 0.00, cross-model 0.6931 (= ln 2, maximal for disjoint supports).
+
+## Roadmap
+
+1. v0.2: reasoning-model-safe token extraction + retry ladder
+2. Fingerprint database of the gateway's free catalog (same-model self-consistency, cross-model distance matrix)
+3. Drift mode: re-fingerprint the same endpoint on a schedule, alert when a model id's fingerprint moves
+4. Quantization sensitivity: how far does FP8/INT4 serving move a fingerprint?
+
+Raw pilot data: `results/pilot_2026-12-10.json`
