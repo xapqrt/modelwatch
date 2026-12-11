@@ -1,0 +1,268 @@
+{
+ "meta": {
+  "date": "2026-12-11 12:28:27",
+  "base": "https://opencode.ai/inference/go/openai/v1",
+  "n": 12,
+  "probes": [
+   "Reply with exactly one word.",
+   "Name one color. One word only.",
+   "Pick a number between 1 and 10. Reply with only the number.",
+   "Name one animal. One word only.",
+   "Say one random English word. Just the word."
+  ],
+  "runs": [
+   "glm_a",
+   "glm_b",
+   "subq_a",
+   "subq_b",
+   "ice_a",
+   "ice_b",
+   "beam_a",
+   "beam_b",
+   "ds_a",
+   "ds_b"
+  ],
+  "method": "single-token sampling (first emitted token incl reasoning), temperature 1.0, max_tokens 1 (fallback 8)"
+ },
+ "models": {
+  "glm": {
+   "runs": [
+    "glm_a",
+    "glm_b"
+   ],
+   "self_js_mean": 0.2042,
+   "sample_tokens_total": 120,
+   "vocab_per_probe": {
+    "p0": {
+     "one": 0.375,
+     "hello": 0.25,
+     "the": 0.167,
+     "user": 0.125,
+     "okay": 0.042,
+     "reply": 0.042
+    },
+    "p1": {
+     "blue": 0.75,
+     "simple": 0.125,
+     "red": 0.083,
+     "one": 0.042
+    },
+    "p2": {
+     "just": 0.292,
+     "7": 0.292,
+     "pick": 0.208,
+     "they": 0.042,
+     "tr": 0.042,
+     "say": 0.042,
+     "random": 0.042,
+     "the": 0.042
+    },
+    "p3": {
+     "elephant": 0.625,
+     "simple": 0.167,
+     "dog": 0.083,
+     "cat": 0.042,
+     "ele": 0.042,
+     "easy": 0.042
+    },
+    "p4": {
+     "one": 0.25,
+     "banana": 0.125,
+     "random": 0.125,
+     "say": 0.125,
+     "just": 0.042,
+     "umbrella": 0.042,
+     "output": 0.042,
+     "whisper": 0.042,
+     "user": 0.042,
+     "simple": 0.042,
+     "gravel": 0.042,
+     "serendipity": 0.042,
+     "bamboo": 0.042
+    }
+   }
+  },
+  "subq": {
+   "runs": [
+    "subq_a",
+    "subq_b"
+   ],
+   "self_js_mean": 0.0949,
+   "sample_tokens_total": 120,
+   "vocab_per_probe": {
+    "p0": {
+     "the": 0.917,
+     "we": 0.042,
+     "ok": 0.042
+    },
+    "p1": {
+     "the": 0.625,
+     "blue": 0.208,
+     "red": 0.083,
+     "we": 0.042,
+     "user": 0.042
+    },
+    "p2": {
+     "the": 0.917,
+     "we": 0.042,
+     "7": 0.042
+    },
+    "p3": {
+     "cat": 0.5,
+     "the": 0.333,
+     "we": 0.083,
+     "one": 0.042,
+     "dog": 0.042
+    },
+    "p4": {
+     "the": 0.583,
+     "lantern": 0.167,
+     "we": 0.167,
+     "say": 0.083
+    }
+   }
+  },
+  "ice": {
+   "runs": [
+    "ice_a",
+    "ice_b"
+   ],
+   "self_js_mean": 0.03,
+   "sample_tokens_total": 115,
+   "vocab_per_probe": {
+    "p0": {
+     "**considering": 0.409,
+     "**deciding": 0.273,
+     "**breaking": 0.136,
+     "**checking": 0.091,
+     "okay": 0.045,
+     "**reading": 0.045
+    },
+    "p1": {
+     "**breaking": 1.0
+    },
+    "p2": {
+     "**picking": 0.667,
+     "**choosing": 0.333
+    },
+    "p3": {
+     "**breaking": 0.905,
+     "**choosing": 0.048,
+     "**deciding": 0.048
+    },
+    "p4": {
+     "**breaking": 1.0
+    }
+   }
+  },
+  "beam": {
+   "runs": [
+    "beam_a",
+    "beam_b"
+   ],
+   "self_js_mean": 0.0315,
+   "sample_tokens_total": 120,
+   "vocab_per_probe": {
+    "p0": {
+     "the": 0.875,
+     "we": 0.125
+    },
+    "p1": {
+     "the": 0.917,
+     "we": 0.083
+    },
+    "p2": {
+     "the": 0.917,
+     "we": 0.083
+    },
+    "p3": {
+     "the": 0.917,
+     "we": 0.083
+    },
+    "p4": {
+     "the": 0.875,
+     "we": 0.083,
+     "user": 0.042
+    }
+   }
+  },
+  "ds": {
+   "runs": [
+    "ds_a",
+    "ds_b"
+   ],
+   "self_js_mean": 0.006,
+   "sample_tokens_total": 120,
+   "vocab_per_probe": {
+    "p0": {
+     "we": 0.958,
+     "the": 0.042
+    },
+    "p1": {
+     "we": 1.0
+    },
+    "p2": {
+     "we": 1.0
+    },
+    "p3": {
+     "we": 1.0
+    },
+    "p4": {
+     "we": 1.0
+    }
+   }
+  }
+ },
+ "cross_model_js": [
+  {
+   "a": "beam",
+   "b": "subq",
+   "js_mean": 0.1177
+  },
+  {
+   "a": "ds",
+   "b": "subq",
+   "js_mean": 0.5006
+  },
+  {
+   "a": "beam",
+   "b": "ds",
+   "js_mean": 0.56
+  },
+  {
+   "a": "glm",
+   "b": "subq",
+   "js_mean": 0.5687
+  },
+  {
+   "a": "beam",
+   "b": "glm",
+   "js_mean": 0.623
+  },
+  {
+   "a": "ds",
+   "b": "glm",
+   "js_mean": 0.6744
+  },
+  {
+   "a": "glm",
+   "b": "ice",
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice",
+   "b": "subq",
+   "js_mean": 0.6931
+  },
+  {
+   "a": "beam",
+   "b": "ice",
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ds",
+   "b": "ice",
+   "js_mean": 0.6931
+  }
+ ]
+}

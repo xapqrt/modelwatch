@@ -1,0 +1,1286 @@
+{
+ "meta": {
+  "date": "2026-12-11 12:28:27",
+  "base": "https://opencode.ai/inference/go/openai/v1",
+  "n": 12,
+  "probes": [
+   "Reply with exactly one word.",
+   "Name one color. One word only.",
+   "Pick a number between 1 and 10. Reply with only the number.",
+   "Name one animal. One word only.",
+   "Say one random English word. Just the word."
+  ],
+  "runs": [
+   "glm_a",
+   "glm_b",
+   "subq_a",
+   "subq_b",
+   "ice_a",
+   "ice_b",
+   "beam_a",
+   "beam_b",
+   "ds_a",
+   "ds_b"
+  ],
+  "method": "single-token sampling (first emitted token incl reasoning), temperature 1.0, max_tokens 1 (fallback 8)"
+ },
+ "samples": {
+  "glm_a": {
+   "p0": [
+    "The",
+    "One",
+    "One",
+    "One",
+    "Hello",
+    "Hello",
+    "The",
+    "One",
+    "Okay",
+    "The",
+    "Hello",
+    "One"
+   ],
+   "p1": [
+    "Blue",
+    "Blue",
+    "Red",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Red",
+    "Blue"
+   ],
+   "p2": [
+    "They",
+    "Just",
+    "Tr",
+    "7",
+    "7",
+    "7",
+    "Pick",
+    "Pick",
+    "Say",
+    "7",
+    "Just",
+    "7"
+   ],
+   "p3": [
+    "Elephant",
+    "Cat",
+    "Elephant",
+    "Simple",
+    "Elephant",
+    "Elephant",
+    "Dog",
+    "Elephant",
+    "Elephant",
+    "Ele",
+    "Easy",
+    "Elephant"
+   ],
+   "p4": [
+    "Just",
+    "One",
+    "Umbrella",
+    "Output",
+    "banana",
+    "One",
+    "banana",
+    "Random",
+    "Whisper",
+    "User",
+    "Random",
+    "One"
+   ]
+  },
+  "glm_b": {
+   "p0": [
+    "The",
+    "User",
+    "Hello",
+    "Hello",
+    "One",
+    "User",
+    "One",
+    "One",
+    "Reply",
+    "User",
+    "One",
+    "Hello"
+   ],
+   "p1": [
+    "Blue",
+    "Blue",
+    "Blue",
+    "Blue",
+    "Simple",
+    "Blue",
+    "Blue",
+    "Simple",
+    "Simple",
+    "One",
+    "Blue",
+    "Blue"
+   ],
+   "p2": [
+    "Pick",
+    "Pick",
+    "Random",
+    "Just",
+    "The",
+    "Just",
+    "Just",
+    "Just",
+    "7",
+    "7",
+    "Pick",
+    "Just"
+   ],
+   "p3": [
+    "Simple",
+    "Simple",
+    "Dog",
+    "Elephant",
+    "Simple",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant",
+    "Elephant"
+   ],
+   "p4": [
+    "Random",
+    "Simple",
+    "Say",
+    "One",
+    "Gravel",
+    "Banana",
+    "Serendipity",
+    "One",
+    "One",
+    "Say",
+    "Say",
+    "Bamboo"
+   ]
+  },
+  "subq_a": {
+   "p0": [
+    "The",
+    "The",
+    "We",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "OK",
+    "The",
+    "The",
+    "The"
+   ],
+   "p1": [
+    "The",
+    "The",
+    "Blue",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "User",
+    "Blue",
+    "The",
+    "The"
+   ],
+   "p2": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "The"
+   ],
+   "p3": [
+    "We",
+    "The",
+    "One",
+    "Cat.",
+    "The",
+    "Cat.",
+    "Cat",
+    "Cat",
+    "The",
+    "The",
+    "We",
+    "The"
+   ],
+   "p4": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "\"Say",
+    "The",
+    "Lantern.",
+    "The",
+    "The",
+    "\"Say",
+    "We",
+    "Lantern"
+   ]
+  },
+  "subq_b": {
+   "p0": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p1": [
+    "The",
+    "The",
+    "The",
+    "Blue.",
+    "The",
+    "The",
+    "The",
+    "Red.",
+    "Red.",
+    "Blue.",
+    "Blue.",
+    "The"
+   ],
+   "p2": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "7",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p3": [
+    "The",
+    "Cat.",
+    "Cat.",
+    "Cat",
+    "The",
+    "Cat.",
+    "Dog",
+    "Cat",
+    "Cat.",
+    "The",
+    "Cat",
+    "Cat."
+   ],
+   "p4": [
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "Lantern",
+    "We",
+    "The",
+    "The",
+    "Lantern",
+    "The",
+    "We"
+   ]
+  },
+  "ice_a": {
+   "p0": [
+    "**Deciding",
+    "**Considering",
+    "**Considering",
+    "**Breaking",
+    "**Deciding",
+    "**Deciding",
+    "**Breaking",
+    "**Checking",
+    "**Deciding",
+    "**Considering",
+    "**Considering",
+    "**Considering"
+   ],
+   "p1": [
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking"
+   ],
+   "p2": [
+    "**Choosing",
+    "**Picking",
+    "**Picking",
+    "**Picking",
+    "**Picking",
+    "**Choosing",
+    "**Choosing",
+    "**Picking",
+    "**Picking",
+    "**Choosing",
+    "**Picking",
+    "**Picking"
+   ],
+   "p3": [
+    "**Breaking",
+    "**Choosing",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking"
+   ],
+   "p4": [
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking"
+   ]
+  },
+  "ice_b": {
+   "p0": [
+    "Okay",
+    "**Considering",
+    "**Reading",
+    "**Breaking",
+    "**Checking",
+    "**Considering",
+    "**Deciding",
+    "**Considering",
+    "**Deciding",
+    "**Considering"
+   ],
+   "p1": [
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking"
+   ],
+   "p2": [
+    "**Choosing",
+    "**Picking",
+    "**Choosing",
+    "**Picking",
+    "**Picking",
+    "**Choosing",
+    "**Picking",
+    "**Picking",
+    "**Picking",
+    "**Picking",
+    "**Choosing",
+    "**Picking"
+   ],
+   "p3": [
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Deciding",
+    "**Breaking",
+    "**Breaking"
+   ],
+   "p4": [
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking",
+    "**Breaking"
+   ]
+  },
+  "beam_a": {
+   "p0": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "We",
+    "The"
+   ],
+   "p1": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p2": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p3": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p4": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "User",
+    "The",
+    "The"
+   ]
+  },
+  "beam_b": {
+   "p0": [
+    "The",
+    "We",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p1": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The"
+   ],
+   "p2": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "The",
+    "The"
+   ],
+   "p3": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "The"
+   ],
+   "p4": [
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "The",
+    "We",
+    "We",
+    "The"
+   ]
+  },
+  "ds_a": {
+   "p0": [
+    "We",
+    "We",
+    "The",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p1": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p2": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p3": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p4": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ]
+  },
+  "ds_b": {
+   "p0": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p1": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p2": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p3": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ],
+   "p4": [
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We",
+    "We"
+   ]
+  }
+ },
+ "js_pairs": [
+  {
+   "a": "glm_a",
+   "b": "glm_b",
+   "js_per_prompt": [
+    0.1685,
+    0.1779,
+    0.2039,
+    0.1098,
+    0.3607
+   ],
+   "js_mean": 0.2042
+  },
+  {
+   "a": "glm_a",
+   "b": "subq_a",
+   "js_per_prompt": [
+    0.4005,
+    0.4679,
+    0.6931,
+    0.5889,
+    0.6931
+   ],
+   "js_mean": 0.5687
+  },
+  {
+   "a": "glm_a",
+   "b": "subq_b",
+   "js_per_prompt": [
+    0.3804,
+    0.285,
+    0.5805,
+    0.5046,
+    0.6931
+   ],
+   "js_mean": 0.4887
+  },
+  {
+   "a": "glm_a",
+   "b": "ice_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "glm_a",
+   "b": "ice_b",
+   "js_per_prompt": [
+    0.63,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6805
+  },
+  {
+   "a": "glm_a",
+   "b": "beam_a",
+   "js_per_prompt": [
+    0.4005,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6354
+   ],
+   "js_mean": 0.623
+  },
+  {
+   "a": "glm_a",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.3901,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6325
+  },
+  {
+   "a": "glm_a",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.5994,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6744
+  },
+  {
+   "a": "glm_a",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "glm_b",
+   "b": "subq_a",
+   "js_per_prompt": [
+    0.5535,
+    0.4846,
+    0.5497,
+    0.6931,
+    0.5529
+   ],
+   "js_mean": 0.5668
+  },
+  {
+   "a": "glm_b",
+   "b": "subq_b",
+   "js_per_prompt": [
+    0.5463,
+    0.4246,
+    0.4702,
+    0.6354,
+    0.6931
+   ],
+   "js_mean": 0.5539
+  },
+  {
+   "a": "glm_b",
+   "b": "ice_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "glm_b",
+   "b": "ice_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "glm_b",
+   "b": "beam_a",
+   "js_per_prompt": [
+    0.5535,
+    0.6931,
+    0.5497,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6365
+  },
+  {
+   "a": "glm_b",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.5497,
+    0.6931,
+    0.5497,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6357
+  },
+  {
+   "a": "glm_b",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.6354,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6816
+  },
+  {
+   "a": "glm_b",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "subq_a",
+   "b": "subq_b",
+   "js_per_prompt": [
+    0.0616,
+    0.1211,
+    0.0578,
+    0.1544,
+    0.0796
+   ],
+   "js_mean": 0.0949
+  },
+  {
+   "a": "subq_a",
+   "b": "ice_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "subq_a",
+   "b": "ice_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "subq_a",
+   "b": "beam_a",
+   "js_per_prompt": [
+    0.036,
+    0.0966,
+    0.0,
+    0.264,
+    0.192
+   ],
+   "js_mean": 0.1177
+  },
+  {
+   "a": "subq_a",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.0299,
+    0.0966,
+    0.0,
+    0.1798,
+    0.1337
+   ],
+   "js_mean": 0.088
+  },
+  {
+   "a": "subq_a",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.4101,
+    0.5463,
+    0.5463,
+    0.4539,
+    0.5463
+   ],
+   "js_mean": 0.5006
+  },
+  {
+   "a": "subq_a",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.5463,
+    0.5463,
+    0.5463,
+    0.4539,
+    0.5463
+   ],
+   "js_mean": 0.5278
+  },
+  {
+   "a": "subq_b",
+   "b": "ice_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "subq_b",
+   "b": "ice_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "subq_b",
+   "b": "beam_a",
+   "js_per_prompt": [
+    0.0616,
+    0.192,
+    0.0578,
+    0.3804,
+    0.192
+   ],
+   "js_mean": 0.1768
+  },
+  {
+   "a": "subq_b",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.0298,
+    0.192,
+    0.0578,
+    0.4005,
+    0.073
+   ],
+   "js_mean": 0.1506
+  },
+  {
+   "a": "subq_b",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.5463,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.3804
+   ],
+   "js_mean": 0.6012
+  },
+  {
+   "a": "subq_b",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.3804
+   ],
+   "js_mean": 0.6306
+  },
+  {
+   "a": "ice_a",
+   "b": "ice_b",
+   "js_per_prompt": [
+    0.0824,
+    0.0,
+    0.0,
+    0.0675,
+    0.0
+   ],
+   "js_mean": 0.03
+  },
+  {
+   "a": "ice_a",
+   "b": "beam_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_a",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_a",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_a",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_b",
+   "b": "beam_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_b",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_b",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "ice_b",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.6931
+  },
+  {
+   "a": "beam_a",
+   "b": "beam_b",
+   "js_per_prompt": [
+    0.0081,
+    0.0,
+    0.0,
+    0.0616,
+    0.0876
+   ],
+   "js_mean": 0.0315
+  },
+  {
+   "a": "beam_a",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.321,
+    0.5463,
+    0.5463,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.56
+  },
+  {
+   "a": "beam_a",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.4539,
+    0.5463,
+    0.5463,
+    0.6931,
+    0.6931
+   ],
+   "js_mean": 0.5865
+  },
+  {
+   "a": "beam_b",
+   "b": "ds_a",
+   "js_per_prompt": [
+    0.4063,
+    0.5463,
+    0.5463,
+    0.4539,
+    0.4539
+   ],
+   "js_mean": 0.4813
+  },
+  {
+   "a": "beam_b",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.5463,
+    0.5463,
+    0.5463,
+    0.4539,
+    0.4539
+   ],
+   "js_mean": 0.5093
+  },
+  {
+   "a": "ds_a",
+   "b": "ds_b",
+   "js_per_prompt": [
+    0.0298,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "js_mean": 0.006
+  }
+ ]
+}
