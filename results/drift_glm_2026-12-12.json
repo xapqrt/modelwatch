@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "date": "2026-12-12 10:42:01",
+  "db_date": "2026-12-11 12:28:27",
+  "model_key": "glm",
+  "model_id": "glm-5.3-flash",
+  "base": "https://opencode.ai/inference/go/openai/v1",
+  "samples": 12,
+  "runs": 1,
+  "method": "same as DB: first emitted token incl reasoning, temp 1.0, max_tokens 1 (fallback 8)"
+ },
+ "per_probe": [
+  {
+   "probe": "p0",
+   "js": 0.1332,
+   "n": 12,
+   "fails": 0,
+   "top_fresh": [
+    [
+     "one",
+     0.4166666666666667
+    ],
+    [
+     "the",
+     0.25
+    ],
+    [
+     "okay",
+     0.16666666666666666
+    ]
+   ]
+  },
+  {
+   "probe": "p1",
+   "js": 0.0508,
+   "n": 12,
+   "fails": 0,
+   "top_fresh": [
+    [
+     "blue",
+     0.75
+    ],
+    [
+     "one",
+     0.16666666666666666
+    ],
+    [
+     "simple",
+     0.08333333333333333
+    ]
+   ]
+  },
+  {
+   "probe": "p2",
+   "js": 0.141,
+   "n": 12,
+   "fails": 0,
+   "top_fresh": [
+    [
+     "7",
+     0.5833333333333334
+    ],
+    [
+     "just",
+     0.25
+    ],
+    [
+     "i",
+     0.08333333333333333
+    ]
+   ]
+  },
+  {
+   "probe": "p3",
+   "js": 0.1098,
+   "n": 12,
+   "fails": 0,
+   "top_fresh": [
+    [
+     "elephant",
+     0.75
+    ],
+    [
+     "ele",
+     0.16666666666666666
+    ],
+    [
+     "dog",
+     0.08333333333333333
+    ]
+   ]
+  },
+  {
+   "probe": "p4",
+   "js": 0.2972,
+   "n": 12,
+   "fails": 0,
+   "top_fresh": [
+    [
+     "random",
+     0.3333333333333333
+    ],
+    [
+     "one",
+     0.16666666666666666
+    ],
+    [
+     "simple",
+     0.16666666666666666
+    ]
+   ]
+  }
+ ],
+ "mean_js": 0.1464,
+ "self_js_mean_in_db": 0.2042,
+ "threshold": 0.3063,
+ "sharp_changes": [],
+ "drift": false
+}

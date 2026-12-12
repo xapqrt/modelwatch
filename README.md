@@ -61,3 +61,21 @@ on their thinking trace.
 
 Same model reproducible, different models separable, from 60 one-token calls per
 endpoint pair. That is the core result the rest of the roadmap builds on.
+
+## Drift mode (Dec 12, 2026)
+
+`pilot/drift.py <db_key>` re-fingerprints one endpoint right now and compares it
+with the stored DB (same method: first emitted token incl reasoning, temp 1.0,
+max_tokens 1, fallback 8). Per-probe JS vs the DB's merged distribution; drift is
+flagged when the mean JS passes `max(0.10, 1.5 x the model's own self-JS in the DB)`,
+or when a token holding >=25% of the DB's mass vanishes (or a new one appears) on
+any probe. Exit code 1 on drift, so a cron job can alert on a model swap.
+
+First live runs against the DB baseline (5 probes x 12 samples):
+
+| model | fresh mean JS | self-JS in DB | threshold | verdict |
+|---|---|---|---|---|
+| deepseek-v4.1-flash | 0.003 | 0.006 | 0.10 | stable |
+| glm-5.3-flash | 0.146 | 0.204 | 0.306 | stable |
+
+Raw runs: `results/drift_ds_2026-12-12.json`, `results/drift_glm_2026-12-12.json`.
