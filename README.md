@@ -64,6 +64,20 @@ endpoint pair. That is the core result the rest of the roadmap builds on.
 
 ## Drift mode (Dec 12, 2026)
 
+### Scheduled watch (Dec 12, 2026)
+
+`pilot/drift_all.sh` loops over every model in the DB (ds, glm, subq, ice, beam),
+one drift check per minute slot, then sleeps ~6 hours. No crontab needed on the
+host: `nohup pilot/drift_all.sh >/dev/null 2>&1 &` (verified running on our
+instabox VM, pid logged in results/drift_cron.log).
+
+Exit semantics, cron-friendly: 0 = no drift, 1 = drift (model swap suspected),
+2 = config or infrastructure error (no key, dead DB path, or fewer than half
+the expected samples answered). Only exit 1 is a real alert; errors append to
+`results/ALERTS.log` separately so a provider outage is never mistaken for a
+swap. driftdrift.py now wraps its main flow in try/except for the same reason.
+
+
 `pilot/drift.py <db_key>` re-fingerprints one endpoint right now and compares it
 with the stored DB (same method: first emitted token incl reasoning, temp 1.0,
 max_tokens 1, fallback 8). Per-probe JS vs the DB's merged distribution; drift is
