@@ -22,3 +22,28 @@ Method: single-token sampling (first emitted token incl reasoning), temperature 
 - ice vs subq: 0.6931
 - beam vs ice: 0.6931
 - ds vs ice: 0.6931
+
+## day-2 addendum: the beam/subq confusable pair (Dec 12)
+
+8 NEW diverse probes (book word, punctuation, element, country, programming language, rhyme, alphabet letter, emotion), 12 samples each, 2 runs per model = 384 calls.
+
+| pair | self JS | cross JS (mean) |
+|---|---|---|
+| beam (x vs y) | 0.0284 | |
+| subq (x vs y) | 0.0571 | |
+| beam vs subq | | 0.1187-0.1676 (4 combos) |
+
+The pair stays confusable on every new probe (per-probe 0.0017 to 0.31; punctuation probe nearly identical at 0.0017). Everything else in the DB sits at 0.5-0.69. Two differently-named free models producing near-identical first-token distributions across diverse prompts is consistent with a shared base or a silent rebrand. That is exactly the failure mode modelwatch exists to catch.
+
+
+## day-2 addendum: the beam/subq confusable pair (Dec 12)
+
+8 NEW diverse probes (book word, punctuation, element, country, programming language, rhyme, alphabet letter, emotion), 12 samples each, 2 runs per model = 384 calls.
+
+| pair | self JS | cross JS (mean) |
+|---|---|---|
+| beam (x vs y) | 0.0284 | |
+| subq (x vs y) | 0.0571 | |
+| beam vs subq | | 0.1187-0.1676 (4 combos) |
+
+The pair stays confusable on every new probe (per-probe 0.0017 to 0.31; punctuation probe nearly identical at 0.0017). Everything else in the DB sits at 0.5-0.69. Two differently-named free models producing near-identical first-token distributions across diverse prompts is consistent with a shared base or a silent rebrand. That is exactly the failure mode modelwatch exists to catch.
