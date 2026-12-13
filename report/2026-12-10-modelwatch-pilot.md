@@ -94,3 +94,30 @@ for "endpoint answers nothing like the baseline".
 2. More samples per probe to separate the beam/subq pair reliably.
 3. Second gateway to test whether fingerprints transfer across providers for
    the same underlying model (the actual substitution-detection use case).
+
+## Noise deep-dive (Dec 13): glm-5.3-flash's self-noise is real, not sampling variance
+
+The Dec 12 fingerprint DB gave glm-5.3-flash the highest self-noise of the five
+models (cross-run JS ~0.20). Open question: was that just 2-run sampling
+variance? Answer: no.
+
+Design (`noise.py`): glm-5.3-flash re-run 6 times at temperature 1.0 (15
+run-pairs), deepseek-v4.1-flash re-run 3 times as the stable control, and glm
+twice more at temperature 0.3. 5 probes x 12 samples each run, 660 calls on the
+OpenCode Go gateway, all free.
+
+Result (`results/noise_20261213_1104.json`):
+
+- glm-5.3-flash @ t1.0: cross-run JS 0.1666 mean over 15 pairs (range 0.12-0.21).
+  More runs did NOT shrink it, so it is real instability.
+- deepseek-v4.1-flash control: 0.004 mean (0-0.006). Effectively deterministic.
+- glm-5.3-flash @ t0.3: 0.0531. Cooling the temperature cuts the noise ~3x.
+
+Raw diversity agrees: glm produced 3-10 distinct answers per probe across runs;
+deepseek 1-2.
+
+Reading: two free "models" that differ this much in sampling stability are not
+the same sampler. For modelwatch this means self-consistency alone is a usable
+one-number fingerprint trait, and a model's stability profile (JS at t1.0 vs
+t0.3) is itself signal. Practical wrinkle for eval work: if you benchmark
+glm-5.3-flash once, you benchmark one sample of a wide distribution.
